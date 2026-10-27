@@ -5,6 +5,6 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter",
-    opts = { ensure_installed = { "verilog", "asm" } },
+    opts = { ensure_installed = { "systemverilog", "asm" } },
   },
 }
