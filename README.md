@@ -49,7 +49,13 @@ nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、Typ
    mv ~/.tmux.conf ~/.tmux.conf.old
    ```
 
-4. 用 stow 把設定連到家目錄。stow 會在家目錄建立指向 `~/dotfiles` 的捷徑，之後改 `~/dotfiles` 裡的檔案就會直接生效。只想要部分設定的話，只列你要的資料夾：
+   要裝 `bash` 的話，Linux 通常預設就有 `~/.bashrc`，也要先改名：
+
+   ```bash
+   mv ~/.bashrc ~/.bashrc.old
+   ```
+
+4. 用 stow 把設定連到家目錄。stow 會在家目錄建立指向 `~/dotfiles` 的捷徑，之後改 `~/dotfiles` 裡的檔案就會直接生效。只想要部分設定的話，只列你要的資料夾；選了 `fish` 或 `bash` 就要一起選 `shell`，檔案列表的顏色放在那裡：
 
    ```bash
    cd ~/dotfiles
@@ -88,8 +94,14 @@ nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、Typ
 2. 另外安裝：
    - **Neovim 0.11.2 以上**：apt 的版本通常太舊，照 [Neovim 官方說明](https://github.com/neovim/neovim/blob/master/INSTALL.md) 安裝
    - **starship**：照 [starship 官網](https://starship.rs/) 安裝
-   - **Nerd Font**：到 [Nerd Fonts](https://www.nerdfonts.com/font-downloads) 下載 AtkynsonMono。WSL 要裝在 Windows 那一側，再到 Windows Terminal 選這個字型
-   - **eza**（可選）：讓 `ls` 有顏色和圖示，沒裝會自動改用一般的 `ls`
+   - **Nerd Font**：到 [Nerd Fonts](https://www.nerdfonts.com/font-downloads) 下載 AtkynsonMono，下載的檔案叫 `AtkinsonHyperlegibleMono`，裝好後的字型名稱才是 AtkynsonMono。Linux 解壓到 `~/.local/share/fonts/` 後執行 `fc-cache -f`。WSL 要裝在 Windows 那一側，再到 Windows Terminal 選這個字型
+   - **eza**：讓 `ls`、`ll` 有顏色和圖示（macOS 的安裝清單已經包含），沒裝會改用一般的 `ls`，沒有顏色和圖示。Ubuntu 24.04 以後可以用 apt 安裝，更舊的版本照 [eza 官方安裝說明](https://github.com/eza-community/eza/blob/main/INSTALL.md)：
+
+     ```bash
+     sudo apt install eza
+     ```
+
+   - **kitty**（WSL 不用）：照 [kitty 官方說明](https://sw.kovidgoyal.net/kitty/binary/) 用官方安裝程式安裝，並照同一頁的「Desktop integration on Linux」建立桌面捷徑。不要用 apt 版：Ubuntu 24.04 的 apt 版是 0.32，看不懂 `kitty.conf` 裡 `font_family family=...` 的寫法，字型會套不上
 
 3. 接著照 macOS 的第 2 到 6 步做。WSL 沒有 kitty，第 4 步把 `kitty` 拿掉。
 
