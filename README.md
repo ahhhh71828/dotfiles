@@ -4,6 +4,8 @@
 
 配色和快捷鍵的轉換寫在 kitty 的設定裡。改用其他終端機（例如 Windows Terminal）時不會自動帶過去：配色可以照下面的「Windows Terminal 配色」設定，快捷鍵的差異寫在「快捷鍵」一節。
 
+macOS 上的 Ghostty 有自己的設定（`ghostty` 資料夾），字型、配色、複製貼上和 cmd+z／cmd+shift+z／cmd+c 照 kitty 寫了一份，分頁列樣式和視窗大小沒有搬過去。改 kitty 的這些設定時，Ghostty 那份要跟著改。
+
 ## 內容
 
 | 資料夾 | 設定什麼 | macOS | Linux / WSL | Windows（PowerShell） |
@@ -14,6 +16,7 @@
 | `bash`、`shell` | bash，外觀與 fish 一致；`shell` 放兩者共用的檔案顏色 | ✅ | ✅ | ❌ |
 | `tmux` | 終端機分割視窗 | ✅ | ✅ | ❌ |
 | `kitty` | 終端機程式 | ✅ | ✅（WSL 除外） | ❌ |
+| `ghostty` | 另一個終端機程式，字型、配色、快捷鍵同 kitty | ✅ | ❌ | ❌ |
 
 nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、TypeScript、JSON、YAML、Markdown、TOML、Rust、C/C++、Verilog/SystemVerilog、組合語言。
 
@@ -27,6 +30,12 @@ nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、Typ
 
    ```bash
    brew install --cask kitty font-atkynson-mono-nerd-font
+   ```
+
+   要用 Ghostty 的話，另外安裝：
+
+   ```bash
+   brew install --cask ghostty
    ```
 
 2. 下載這個 repo：
@@ -49,6 +58,12 @@ nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、Typ
    mv ~/.tmux.conf ~/.tmux.conf.old
    ```
 
+   用過 Ghostty 的話，它在 macOS 還會讀另一個位置的設定，留著的話兩份會混在一起，也要先改名：
+
+   ```bash
+   mv ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty.old
+   ```
+
    要裝 `bash` 的話，Linux 通常預設就有 `~/.bashrc`，也要先改名：
 
    ```bash
@@ -62,7 +77,7 @@ nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、Typ
    ```
 
    ```bash
-   stow nvim starship fish tmux kitty bash shell
+   stow nvim starship fish tmux kitty ghostty bash shell
    ```
 
 5. （可選）把 fish 設成預設 shell：

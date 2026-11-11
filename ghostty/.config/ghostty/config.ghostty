@@ -1,0 +1,62 @@
+# Ghostty 設定。字型、配色、複製貼上和自訂快捷鍵照 kitty 寫了一份
+# （~/dotfiles/kitty/.config/kitty/kitty.conf、keys-macos.conf），
+# 改的時候兩邊要一起改，不然兩個終端機會不一樣。分頁列樣式和視窗大小沒有搬過來。
+
+# ===== 字型 =====
+# kitty 寫的是 "AtkynsonMono Nerd Font Mono"，因為 kitty 找不到不帶 Mono 的名字；
+# 兩者的英文字形相同，Ghostty 沿用原本的名字。
+font-family = AtkynsonMono Nerd Font
+# 中文指定用蘋方。不指定的話，Ghostty 會挑中 ~/Library/Fonts 的標楷體（AR PL KaitiM Big5）。
+# kitty 的中文用蘋方細體（PingFang TC Light）。Ghostty 沒辦法只讓中文用細體，
+# 所以用一般字重；Ghostty 本身畫得比較細，看起來跟 kitty 接近。
+font-family = PingFang TC
+font-size = 16
+# 對應 kitty 的 modify_font cell_height 105%
+adjust-cell-height = 5%
+
+# ===== 配色（同 kitty.conf）=====
+foreground = #f2f4f8
+background = #161616
+selection-foreground = #f2f4f8
+selection-background = #484848
+cursor-color = #f5a6d6
+cursor-text = #161616
+
+palette = 0=#282828
+palette = 1=#ee5396
+palette = 2=#25be6a
+palette = 3=#08bdba
+palette = 4=#78a9ff
+palette = 5=#be95ff
+palette = 6=#33b1ff
+palette = 7=#dfdfe0
+palette = 8=#484848
+palette = 9=#f16da6
+palette = 10=#46c880
+palette = 11=#2dc7c4
+palette = 12=#8cb6ff
+palette = 13=#c8a5ff
+palette = 14=#52bdff
+palette = 15=#e4e4e5
+palette = 16=#3ddbd9
+palette = 17=#ff7eb6
+
+# ===== 複製貼上（同 kitty.conf）=====
+# 反白就複製到剪貼簿，對應 kitty 的 copy_on_select clipboard
+copy-on-select = clipboard
+# 按右鍵貼上，對應 kitty 的 mouse_map right press ungrabbed paste_from_clipboard
+right-click-action = paste
+
+# ===== 快捷鍵（同 kitty 的 keys-macos.conf）=====
+# 把按鍵翻成沒有程式在用的 control code，交給 fish、bash、nvim 接住。
+# 對接處：~/.config/fish/functions/fish_user_key_bindings.fish
+#         ~/.config/blesh/init.sh（bash）
+#         ~/.config/nvim/lua/config/keymaps.lua
+# Ghostty 原本的 cmd+z 是「復原關掉的分頁」，蓋掉後改用 cmd+shift+t。
+# cmd+z 送出 0x1f（Ctrl+_），接成「復原」
+keybind = super+z=text:\x1f
+# cmd+shift+z 送出 0x1e（Ctrl+^），接成「重做」
+keybind = super+shift+z=text:\x1e
+# cmd+c 送出 0x1d（Ctrl+]），fish、bash 複製正在打的那行，nvim 複製選取範圍。
+# 反白輸出的複製交給上面的 copy-on-select。
+keybind = super+c=text:\x1d
