@@ -17,6 +17,7 @@ macOS 上的 Ghostty 有自己的設定（`ghostty` 資料夾），字型、配�
 | `tmux` | 終端機分割視窗 | ✅ | ✅ | ❌ |
 | `kitty` | 終端機程式 | ✅ | ✅（WSL 除外） | ❌ |
 | `ghostty` | 另一個終端機程式，字型、配色、快捷鍵同 kitty | ✅ | ❌ | ❌ |
+| `bin` | 自己的小指令，放到 `~/.local/bin`。目前有 `c`：`claude` 的縮寫，任何 shell 和腳本都能用 | ✅ | ✅ | ❌ |
 
 nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、TypeScript、JSON、YAML、Markdown、TOML、Rust、C/C++、Verilog/SystemVerilog、組合語言。
 
@@ -78,6 +79,12 @@ nvim 已開啟這些語言的補全、錯誤提示與語法高亮：Python、Typ
 
    ```bash
    stow nvim starship fish tmux kitty ghostty bash shell
+   ```
+
+   `bin` 要加 `--no-folding`，不然沒有 `~/.local/bin` 的電腦會把整個資料夾連進 repo，之後其他程式裝到 `~/.local/bin` 的檔案都會跑進 `~/dotfiles`：
+
+   ```bash
+   stow --no-folding bin
    ```
 
 5. （可選）把 fish 設成預設 shell：

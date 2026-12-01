@@ -1,0 +1,5 @@
+#!/bin/sh
+# Short for `claude`; works in every shell and in scripts.
+# Drop a token left over from claude-max (cm) so Claude uses its own login.
+unset CLAUDE_CODE_OAUTH_TOKEN
+exec claude "$@"

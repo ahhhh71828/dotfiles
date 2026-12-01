@@ -8,6 +8,7 @@
 **/__pycache__/
 **/.cache/
 **/.local/
+!bin/.local/
 fish/.config/fish/fish_variables
 *.bak*
 fish/.config/fish/conf.d/local.fish
