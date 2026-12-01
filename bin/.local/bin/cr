@@ -1,0 +1,3 @@
+#!/bin/sh
+# Continue the most recent Claude conversation in this folder (via c, so the token is dropped too).
+exec c --continue "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Continue the most recent Codex session in this folder.
+exec codex resume --last "$@"

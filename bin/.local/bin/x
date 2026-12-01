@@ -1,0 +1,3 @@
+#!/bin/sh
+# Short for `codex`; works in every shell and in scripts.
+exec codex "$@"
